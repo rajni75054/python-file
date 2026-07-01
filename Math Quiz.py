@@ -363,9 +363,6 @@ Best Score : {highScore}
     )
 
 
-
-
-
 # HISTORY
 
 def viewHistory():
@@ -433,17 +430,11 @@ def viewHistory():
 
         row+=1
 
-
-
-
-
 # RESTART
 
 def restartQuiz():
 
     global score,total,questionNumber,timeLeft,timerRunning,quizFinished
-
-
 
     score=0
 
@@ -462,8 +453,6 @@ def restartQuiz():
 
     name.set("")
 
-
-
     nameBox.config(state="normal")
 
     startButton.config(state="normal")
@@ -472,32 +461,22 @@ def restartQuiz():
 
     submitButton.config(state="normal")
 
-
-
     scoreLabel.config(
         text="Score : 0/0"
     )
-
-
 
     timerLabel.config(
         text="Time Left : 5:00"
     )
 
-
-
     questionLabel.config(
         text="Press Start Quiz"
     )
 
-
-
     resultLabel.config(
         text=""
     )
-    # ---------- UI ----------
-
-
+    # UI 
 Label(
     root,
     text="🧮 Welcome To Math Quiz",
@@ -507,12 +486,8 @@ Label(
     pady=15
 ).pack(fill="x")
 
-
-
 frame = Frame(root,bg="#eef2f3")
 frame.pack(pady=15)
-
-
 
 Label(
     frame,
@@ -520,8 +495,6 @@ Label(
     font=("Arial",15),
     bg="#eef2f3"
 ).grid(row=0,column=0)
-
-
 
 nameBox = Entry(
     frame,
@@ -531,11 +504,7 @@ nameBox = Entry(
 
 nameBox.grid(row=0,column=1)
 
-
-
-
 level.set("Easy")
-
 
 levelBox = ttk.Combobox(
     frame,
@@ -544,9 +513,6 @@ levelBox = ttk.Combobox(
 )
 
 levelBox.grid(row=1,column=1,pady=10)
-
-
-
 
 startButton = Button(
     root,
@@ -559,9 +525,6 @@ startButton = Button(
 
 startButton.pack()
 
-
-
-
 scoreLabel = Label(
     root,
     text="Score : 0/0",
@@ -570,8 +533,6 @@ scoreLabel = Label(
 )
 
 scoreLabel.pack()
-
-
 
 timerLabel = Label(
     root,
@@ -582,9 +543,6 @@ timerLabel = Label(
 )
 
 timerLabel.pack()
-
-
-
 
 questionLabel = Label(
     root,
@@ -597,20 +555,11 @@ questionLabel = Label(
 
 questionLabel.pack(pady=10)
 
-
-
-
-
 ansFrame = Frame(root,bg="#eef2f3")
 
 ansFrame.pack()
 
-
-
-
 givenAnswer = StringVar()
-
-
 
 Entry(
     ansFrame,
@@ -618,9 +567,6 @@ Entry(
     font=("Arial",18),
     width=12
 ).grid(row=0,column=0)
-
-
-
 
 submitButton = Button(
     ansFrame,
@@ -633,10 +579,6 @@ submitButton = Button(
 
 submitButton.grid(row=0,column=1)
 
-
-
-
-
 resultLabel = Label(
     root,
     text="",
@@ -646,10 +588,6 @@ resultLabel = Label(
 
 resultLabel.pack(pady=10)
 
-
-
-
-
 Button(
     root,
     text="📊 View History",
@@ -658,10 +596,6 @@ Button(
     font=("Arial",14),
     command=viewHistory
 ).pack()
-
-
-
-
 Button(
     root,
     text="Restart Quiz",
