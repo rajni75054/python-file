@@ -3,17 +3,12 @@ from tkinter import ttk
 from random import randint, choice
 import sqlite3
 from datetime import datetime
-
-
 quizFinished = False
-
 
 # DATABASE
 
 db = sqlite3.connect("quiz_history.db")
 cursor = db.cursor()
-
-
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS history(
 name TEXT,
@@ -23,20 +18,12 @@ date TEXT,
 time TEXT
 )
 """)
-
-
 db.commit()
-
-
-
 # MAIN WINDOW
-
 root = Tk()
 root.geometry("650x700")
 root.title("Math Quiz Application")
 root.config(bg="#eef2f3")
-
-
 score = 0
 total = 0
 questionNumber = 0
@@ -53,9 +40,6 @@ userName = ""
 
 name = StringVar()
 level = StringVar()
-
-
-
 # START
 
 def startQuiz():
@@ -69,30 +53,15 @@ def startQuiz():
             fg="red"
         )
         return
-
-
-
     userName=name.get()
-
-
     quizFinished=False
-
     timerRunning=True
-
-
     nameBox.config(state="disabled")
     startButton.config(state="disabled")
     levelBox.config(state="disabled")
-
-
     updateTimer()
 
     newQuestion()
-
-
-
-
-
 # TIMER
 
 def updateTimer():
@@ -103,8 +72,6 @@ def updateTimer():
     if timerRunning==False:
         return
 
-
-
     m=timeLeft//60
     s=timeLeft%60
 
@@ -112,8 +79,6 @@ def updateTimer():
     timerLabel.config(
         text=f"Time Left : {m}:{s:02d}"
     )
-
-
 
     if timeLeft>0:
 
@@ -128,10 +93,6 @@ def updateTimer():
 
         showResult()
 
-
-
-
-
 # QUESTIONS
 
 def newQuestion():
@@ -145,62 +106,38 @@ def newQuestion():
 
         return
 
-
-
     questionNumber += 1
-
-
-
     if level.get()=="Easy":
 
         num1=randint(1,20)
         num2=randint(1,20)
-
-
 
     elif level.get()=="Medium":
 
         num1=randint(1,50)
         num2=randint(1,50)
 
-
-
     else:
 
         num1=randint(1,100)
         num2=randint(1,100)
 
-
-
-
-
     operator=choice(["+","-","*"])
-
-
 
     if operator=="+":
 
         answer=num1+num2
-
-
 
     elif operator=="-":
 
         if num1<num2:
             num1,num2=num2,num1
 
-
         answer=num1-num2
-
-
 
     else:
 
         answer=num1*num2
-
-
-
-
 
     questionLabel.config(
         text=f"Question {questionNumber}/{maxQuestions}\n\n{num1}{operator}{num2}"
@@ -238,17 +175,11 @@ def checkAnswer():
             fg="red"
         )
 
-
-
     scoreLabel.config(
         text=f"Score : {score}/{total}"
     )
 
-
-
     givenAnswer.set("")
-
-
 
     if questionNumber == maxQuestions:
 
@@ -258,11 +189,6 @@ def checkAnswer():
     else:
 
         root.after(800,newQuestion)
-
-
-
-
-
 # SAVE HISTORY
 
 def saveScore():
@@ -271,9 +197,7 @@ def saveScore():
 
     time=datetime.now().strftime("%I:%M %p")
 
-
-
-    cursor.execute(
+  cursor.execute(
         "INSERT INTO history VALUES(?,?,?,?,?)",
         (
         userName,
@@ -286,41 +210,21 @@ def saveScore():
 
 
     db.commit()
-
-
-
-
-
 # RESULT
 
 def showResult():
 
     global timerRunning,quizFinished,highScore
 
-
-
     if quizFinished:
         return
-
-
-
     quizFinished=True
 
     timerRunning=False
-
-
-
     saveScore()
-
-
-
     if score > highScore:
 
         highScore=score
-
-
-
-
     if score>=15:
 
         msg="🎉 Excellent Performance!"
@@ -333,21 +237,13 @@ def showResult():
 
         msg="👍 Keep Practicing!"
 
-
-
-
-
     submitButton.config(
         state="disabled"
     )
 
-
-
     questionLabel.config(
         text="🎯 Quiz Completed 🎯"
     )
-
-
 
     resultLabel.config(
         text=f"""
@@ -362,7 +258,6 @@ Best Score : {highScore}
         fg="blue"
     )
 
-
 # HISTORY
 
 def viewHistory():
@@ -373,24 +268,16 @@ def viewHistory():
 
     win.geometry("800x400")
 
-
-
     table=Frame(win)
 
     table.pack(pady=20)
-
-
 
     headings=[
         "Name",
         "Score",
         "Level",
         "Date",
-        "Time"
-    ]
-
-
-
+        "Time"]
     for i,h in enumerate(headings):
 
         Label(
@@ -401,24 +288,12 @@ def viewHistory():
             fg="white",
             font=("Arial",12,"bold")
         ).grid(row=0,column=i)
-
-
-
-
-
+        
     data=cursor.execute(
         "SELECT * FROM history"
     )
-
-
-
     row=1
-
-
-
     for item in data:
-
-
         for col,value in enumerate(item):
 
             Label(
@@ -426,8 +301,6 @@ def viewHistory():
                 text=value,
                 width=15
             ).grid(row=row,column=col)
-
-
         row+=1
 
 # RESTART
@@ -443,13 +316,9 @@ def restartQuiz():
     questionNumber=0
 
     timeLeft=300
-
-
     timerRunning=False
 
     quizFinished=False
-
-
 
     name.set("")
 
